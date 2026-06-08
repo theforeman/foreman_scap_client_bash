@@ -224,14 +224,14 @@ scan_command () {
 }
 
 run_scan () {
-  local env_vars
-  env_vars=$(scan_command_env_vars)
+  local proxy_uri
+  proxy_uri=$(http_proxy_uri)
   local command
   command=$(scan_command)
   local output=""
   local status=0
-  if [ -n "$env_vars" ]; then
-    output=$(env "$env_vars" bash -c "$command" 2>&1)
+  if [ -n "$proxy_uri" ]; then
+    output=$(env "HTTP_PROXY=$proxy_uri" "HTTPS_PROXY=$proxy_uri" bash -c "$command" 2>&1)
     status=$?
   else
     output=$(bash -c "$command" 2>&1)
