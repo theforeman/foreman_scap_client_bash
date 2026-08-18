@@ -299,17 +299,27 @@ upload () {
   print_upload_result "$result"
 }
 
+cleanup_tmpdir () {
+  if [[ -n "${TMP_DIR:-}" && -d "$TMP_DIR" ]]; then
+    rm -rf -- "$TMP_DIR"
+  fi
+}
+
 # Params: skip_upload
 run_in_tmpdir () {
   TMP_DIR=$(mktemp -d)
+
+  trap cleanup_tmpdir EXIT
+
   scan
   bzip
+
   if [ "$1" == "false" ]; then
     upload
-    # TODO: Temp dir is only removed if upload is successful.
-    # If there was any error during previous steps, the temp dir is left around.
-    # Doesn't seem like it's being re-used. Should we remove it in all cases?
-    rm -rf "$TMP_DIR"
+    cleanup_tmpdir
+    trap - EXIT
+  else
+    trap - EXIT
   fi
 }
 
