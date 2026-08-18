@@ -8,6 +8,7 @@ test:
 	@echo "Running foreman_scap_client_bash tests..."
 	@./test/test_config_parser.sh config-simple.yaml
 	@./test/test_config_parser.sh config-tricky.yaml
+	@./test/test_cleanup_tmpdir.sh
 
 dist-tar:
 	tar --create \
